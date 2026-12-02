@@ -1,0 +1,21 @@
+# Default ignored files
+/shelf/
+/workspace.xml
+# Maven
+target/
+
+# IntelliJ
+.idea/
+*.iml
+
+# VSCode
+.vscode/
+
+# Compilados
+out/
+*.class
+*.jar
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
