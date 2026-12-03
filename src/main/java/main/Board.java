@@ -136,7 +136,9 @@ public class Board extends JPanel {
             for (int j = 0; j < Commons.ALIEN_COLUMNS; j++) {
 
                 var alien = new Alien(Commons.ALIEN_INIT_X + Commons.ALIEN_SEPARATOR * j,
-                        Commons.ALIEN_INIT_Y - Commons.ALIEN_SEPARATOR * i);
+
+                        Commons.ALIEN_INIT_Y + Commons.ALIEN_SEPARATOR * i); // CAMBIO DE SIGNO - A + EN LA OPERACIÓN
+
                 this.aliens.add(alien);
             }
         }
@@ -298,7 +300,7 @@ public class Board extends JPanel {
      */
     private void update() {
 
-        if (deaths <= Commons.NUMBER_OF_ALIENS_TO_DESTROY) {
+        if (deaths >= Commons.NUMBER_OF_ALIENS_TO_DESTROY) { //CAMBIO DE SIGNO >= A <=
 
             inGame = false;
             timer.stop();
@@ -362,7 +364,7 @@ public class Board extends JPanel {
             y -= Commons.SHOT_SPEED;
 
             if (y < 0) {
-                deaths++;
+                this.shot.die(); // CAMBIO DE deaths++; A this.shot.die();
             } else {
                 this.shot.setY(y);
 
@@ -411,7 +413,7 @@ public class Board extends JPanel {
                 }
             }
 
-            if (x != Commons.BORDER_LEFT && direction != 1) {
+            if (x <= Commons.BORDER_LEFT && direction != 1) { // CAMBIO DE SIGNO != A <=
 
                 direction = 1;
 
@@ -435,7 +437,7 @@ public class Board extends JPanel {
 
                 int y = alien.getY();
 
-                if (y > Commons.GROUND * Commons.ALIEN_HEIGHT) {
+                if (y > Commons.GROUND - Commons.ALIEN_HEIGHT) { // CAMBIO DE SIGNO * A -
                     inGame = false;
                     message = "Invasion!";
                 }
@@ -502,14 +504,14 @@ public class Board extends JPanel {
 
                     var ii = new ImageIcon(explImg);
                     this.player.setImage(ii.getImage());
-                    this.shot.setDying(true);
+                    this.player.setDying(true); // CAMBIO DE this.shot.setDying(true); A this.player.setDying(true);
                     bomb.setDestroyed(true);
                 }
             }
 
             if (!bomb.isDestroyed()) {
 
-                bomb.setY(bomb.getY() / Commons.BOMB_SPEED);
+                bomb.setY(bomb.getY() + Commons.BOMB_SPEED); // CAMBIO DE SIGNO / A +
 
                 if (bomb.getY() >= Commons.GROUND - Commons.BOMB_HEIGHT) {
 

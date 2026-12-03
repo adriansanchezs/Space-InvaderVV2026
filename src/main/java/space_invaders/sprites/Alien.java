@@ -47,20 +47,22 @@ public class Alien extends Sprite {
 
         if (x> Commons.BOARD_WIDTH){
             this.x = Commons.BOARD_WIDTH;
-        } if (x<0){
+        } else if (x<0){ // SE HA CAMBIADO EL FLUJO DE RAMAS DE IF A ELSE IF
             this.x = 0;
-        } if (y> Commons.BOARD_HEIGHT){
+        } else { // SE HA AÑADIDO ELSE AL FLUJO DE RAMAS CON this.x = x;
+            this.x = x;
+        }
+        if (y> Commons.BOARD_HEIGHT){
             this.y = Commons.BOARD_HEIGHT;
-        } if (y<0){
+        } else if (y<0){ // SE HA CAMBIADO EL FLUJO DE RAMAS DE IF A ELSE IF
             this.y=0;
         }
         else
         {
-            this.x = x;
-            this.y = y;
+            this.y = y; // SE HA QUITADO this.x
         }
 
-        bomb = new Bomb(x, y);
+        bomb = new Bomb(this.x, this.y); // CAMBIO DE VARIABLES x E y EN Bomb(x, y) A this.x Y this.y -> Bomb(this.x, this.y)
 
         var alienImg = "src/main/resources/images/alien.png";
         var ii = new ImageIcon(alienImg);

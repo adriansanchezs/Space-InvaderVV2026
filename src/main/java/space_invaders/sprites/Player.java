@@ -87,9 +87,9 @@ public class Player extends Sprite {
             x = 2;
         }
 
-        if (x >= Commons.BOARD_WIDTH * 2 * width) {
+        if (x >= Commons.BOARD_WIDTH - Commons.BORDER_LEFT * width) { // CAMBIO DE SIGNO * A - Y DEL NÚMERO MÁGICO 2 A Commons.BORDER_LEFT
 
-            x = Commons.BOARD_WIDTH - 2 * width;
+            x = Commons.BOARD_WIDTH - Commons.BORDER_LEFT * width; // CAMBIO DEL NÚMERO MÁGICO 2 A Commons.BORDER_LEFT
         }
     }
 
@@ -134,7 +134,7 @@ public class Player extends Sprite {
 
         if (key == KeyEvent.VK_LEFT) {
 
-            dx = 2;
+            dx = 0; // CAMBIO DE VALOR 2 A 0
         }
 
         if (key == KeyEvent.VK_RIGHT) {
