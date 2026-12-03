@@ -82,14 +82,14 @@ public class Player extends Sprite {
 
         x += dx;
 
-        if (x <= 2) {
+        if (x <= Commons.BORDER_LEFT) { // CAMBIO DEL NÚMERO MÁGICO 2 A Commons.BORDER_LEFT
 
-            x = 2;
+            x = Commons.BORDER_LEFT; // CAMBIO DEL NÚMERO MÁGICO 2 A Commons.BORDER_LEFT
         }
 
-        if (x >= Commons.BOARD_WIDTH - Commons.BORDER_LEFT * width) { // CAMBIO DE SIGNO * A - Y DEL NÚMERO MÁGICO 2 A Commons.BORDER_LEFT
+        if (x >= Commons.BOARD_WIDTH - 2 * width) { // CAMBIO DE SIGNO * A -
 
-            x = Commons.BOARD_WIDTH - Commons.BORDER_LEFT * width; // CAMBIO DEL NÚMERO MÁGICO 2 A Commons.BORDER_LEFT
+            x = Commons.BOARD_WIDTH - 2 * width;
         }
     }
 

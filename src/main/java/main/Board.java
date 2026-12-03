@@ -300,7 +300,7 @@ public class Board extends JPanel {
      */
     private void update() {
 
-        if (deaths >= Commons.NUMBER_OF_ALIENS_TO_DESTROY) { //CAMBIO DE SIGNO >= A <=
+        if (deaths == Commons.NUMBER_OF_ALIENS_TO_DESTROY) { //CAMBIO DE SIGNO >= A ==
 
             inGame = false;
             timer.stop();
