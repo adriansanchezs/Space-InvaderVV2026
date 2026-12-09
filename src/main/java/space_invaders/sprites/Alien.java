@@ -132,13 +132,20 @@ public class Alien extends Sprite {
 
             setDestroyed(true);
 
-            if (x<= Commons.BOARD_WIDTH && y<= Commons.BOARD_HEIGHT) {
-                this.x += x;
-                this.y += y;
-            } else
-            {
+            if (x > Commons.BOARD_WIDTH) { // SE SEPARAN LAS CONDICIONES DE X E Y EN DOS BLOQUES
                 this.x = Commons.BOARD_WIDTH;
+            } else if (x < 0) { // SE AÑADE CONTROL DE COORDENADAS NEGATIVAS PARA X
+                this.x = 0;
+            } else {
+                this.x = x;
+            }
+
+            if (y > Commons.BOARD_HEIGHT) {
                 this.y = Commons.BOARD_HEIGHT;
+            } else if (y < 0) { // SE AÑADE CONTROL DE COORDENADAS NEGATIVAS PARA Y
+                this.y = 0;
+            } else {
+                this.y = y;
             }
 
             var bombImg = "src/main/resources/images/bomb.png";

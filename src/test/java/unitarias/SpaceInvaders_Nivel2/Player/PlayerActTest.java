@@ -55,12 +55,12 @@ public class PlayerActTest {
 
     @Test //CP-CB-PL-ACT-3
     void testActCaminoLimiteIzquierda(){
-        player.setX(2);
+        player.setX(Commons.BORDER_LEFT);
         setDx(-2);
 
         player.act();
 
-        assertEquals(2, player.getX(), "Posicion del jugador fijada en 2 al alcanzar el limite por la izquierda");
+        assertEquals(Commons.BORDER_LEFT, player.getX(), "Posicion del jugador fijada en 2 al alcanzar el limite por la izquierda");
     }
 
     @Test //CP-CB-PL-ACT-4
