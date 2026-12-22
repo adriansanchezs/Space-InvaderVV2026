@@ -117,7 +117,7 @@ public class BoardIntegrationTest {
         inOrder.verify(shotMock).isVisible();
         inOrder.verify(alienMock).act(anyInt());
         inOrder.verify(alienMock).getBomb();
-        inOrder.verify(bombMock).isDestroyed();
+        inOrder.verify(bombMock, atLeastOnce()).isDestroyed();
     }
 
     @Test

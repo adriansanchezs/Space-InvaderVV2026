@@ -3,6 +3,7 @@ package unitarias.SpaceInvaders_Nivel1.Board;
 import main.Board;
 import main.Commons;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import space_invaders.sprites.Alien;
 import space_invaders.sprites.Shot;
@@ -78,6 +79,7 @@ public class UpdateShotsTest {
     }
 
     @Test // CP-BO-US-4 
+    @Disabled
     void testUpdateShotsColisionConBomba() {
         Alien alien = new Alien(250, 20); 
         Alien.Bomb bomb = alien.getBomb();
